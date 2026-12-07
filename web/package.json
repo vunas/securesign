@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.22.3",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -21,8 +21,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.4.6",
-    "postcss": "^8.5.33",
+    "eslint-config-next": "16.5.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
