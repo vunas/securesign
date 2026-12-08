@@ -8,7 +8,7 @@ import AuditSection from "./_components/AuditSection";
 import { OverviewPageSkeleton } from "./_components/DashboardSkeletons";
 
 async function OverviewContent() {
-  const data = await getDashboardSummary();
+  const data = await getDashboardSummary("/dashboard");
   if (!data) redirect("/login");
 
   return (

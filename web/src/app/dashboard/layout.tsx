@@ -4,7 +4,6 @@ import { getDashboardSummary } from "./_lib/dashboard-data";
 import DashboardSidebar from "./_components/DashboardSidebar";
 import {
   NumberSkeleton,
-  OverviewPageSkeleton,
   SidebarQuotaSkeleton,
 } from "./_components/DashboardSkeletons";
 
@@ -227,9 +226,7 @@ export default function DashboardLayout({
             </Suspense>
 
             <div className="space-y-6 lg:col-span-9 xl:col-span-10">
-              <Suspense fallback={<OverviewPageSkeleton />}>
-                {children}
-              </Suspense>
+              {children}
             </div>
           </div>
         </section>

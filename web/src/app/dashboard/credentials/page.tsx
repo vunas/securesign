@@ -5,7 +5,7 @@ import CredentialsSection from "../_components/CredentialsSection";
 import { CredentialsPageSkeleton } from "../_components/DashboardSkeletons";
 
 async function CredentialsContent() {
-  const data = await getDashboardSummary();
+  const data = await getDashboardSummary("/dashboard/credentials");
   if (!data) redirect("/login");
 
   return (

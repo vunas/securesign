@@ -99,19 +99,10 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl" />
 
         <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="rounded-xl bg-linear-to-tr from-blue-600 to-indigo-600 p-2.5 text-white shadow-md shadow-blue-500/25 transition group-hover:shadow-blue-500/40">
-              <i className="fa-solid fa-file-signature text-lg"></i>
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900">
-              Secure<span className="text-blue-600">Sign</span>
-            </span>
-          </Link>
-
           <div className="mt-12 max-w-md">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
-              Hệ thống PKI Doanh nghiệp
+              Hệ thống Chữ ký số PKI
             </span>
             <h2 className="mt-4 text-3xl font-bold leading-snug tracking-tight text-slate-900">
               Phát hành & Bảo chứng văn bằng số chuẩn PAdES

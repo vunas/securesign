@@ -4,11 +4,22 @@ const API_URL = '';
 
 let refreshPromise: Promise<boolean> | null = null;
 
+function shouldRefreshFor(endpoint: string): boolean {
+  const path = endpoint.split('?')[0].replace(/\/+$/, '');
+  return ![
+    '/auth/login',
+    '/auth/refresh',
+    '/auth/logout',
+    '/session/refresh',
+  ].includes(path);
+}
+
 async function refreshSession(): Promise<void> {
   if (!refreshPromise) {
-    refreshPromise = fetch(`${API_URL}/auth/refresh`, {
+    refreshPromise = fetch(`${API_URL}/session/refresh`, {
       method: 'POST',
       credentials: 'include',
+      cache: 'no-store',
     })
       .then((response) => response.ok)
       .catch(() => false)
@@ -33,9 +44,13 @@ export async function fetchAPIResponse(
   };
   let response = await fetch(`${API_URL}${endpoint}`, options);
 
-  if (response.status === 401 && !endpoint.includes('/auth/')) {
+  if (response.status === 401 && shouldRefreshFor(endpoint)) {
     await refreshSession();
     response = await fetch(`${API_URL}${endpoint}`, options);
+    if (response.status === 401) {
+      await forceLogout();
+      throw new Error('Phiên đăng nhập hết hạn');
+    }
   }
 
   return response;

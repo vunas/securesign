@@ -65,17 +65,8 @@ export default function RegisterPage() {
 
         <div className="relative z-10">
           {/* Brand Logo (Synced with HomePage) */}
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="rounded-xl bg-linear-to-tr from-blue-600 to-indigo-600 p-2.5 text-white shadow-md shadow-blue-500/25 transition group-hover:shadow-blue-500/40">
-              <i className="fa-solid fa-file-signature text-lg"></i>
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900">
-              Secure<span className="text-blue-600">Sign</span>
-            </span>
-          </Link>
-
           <div className="mt-10 max-w-md">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
               <i className="fa-solid fa-building-shield text-[11px]"></i>
               Dành cho Tổ chức & Cơ sở đào tạo
             </span>

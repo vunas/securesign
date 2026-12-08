@@ -5,7 +5,7 @@ import KeysSection from "../_components/KeysSection";
 import { KeysPageSkeleton } from "../_components/DashboardSkeletons";
 
 async function KeysContent() {
-  const data = await getDashboardSummary();
+  const data = await getDashboardSummary("/dashboard/keys");
   if (!data) redirect("/login");
 
   return (
