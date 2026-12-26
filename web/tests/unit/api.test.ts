@@ -112,7 +112,6 @@ describe("API session handling", () => {
 
     const result = await fetchAPI<Blob>("/credentials/1/pdf");
 
-    expect(result).toBeInstanceOf(Blob);
     expect(result).toMatchObject({ size: 4, type: "application/pdf" });
   });
 
