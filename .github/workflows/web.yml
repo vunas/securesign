@@ -19,8 +19,9 @@ on:
       - ".github/workflows/web.yml"
 
 jobs:
-  lint-and-build-web:
+  test-and-build-web:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -29,7 +30,15 @@ jobs:
           node-version: 22
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Lint & Build Next.js
+      - name: Lint, typecheck & unit tests
         run: |
           pnpm --filter web lint
+          pnpm --filter web typecheck
+          pnpm --filter web test:unit
+      - name: Install Playwright browser
+        run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: pnpm --filter web test:e2e
+      - name: Build Next.js
+        run: |
           pnpm --filter web build
