@@ -47,6 +47,11 @@ function createDocument(file: File, defaults: Pick<DocumentItem, "signerName" | 
   };
 }
 
+function normalizeFileName(fileName: string): string {
+  const normalizedPath = fileName.trim().replace(/\\/g, "/");
+  return normalizedPath.slice(normalizedPath.lastIndexOf("/") + 1).toLowerCase();
+}
+
 function parseCsv(content: string): ManifestRow[] {
   const rows = content.trim().split(/\r?\n/).filter(Boolean);
   if (rows.length < 2) return [];
@@ -156,26 +161,28 @@ export default function HomePage() {
     try {
       const rows = await readManifest(manifest);
       const byFileName = new Map(
-        rows.map((row) => [row.file_name || row.filename || "", row]),
+        rows.map((row) => [
+          normalizeFileName(row.file_name || row.filename || ""),
+          row,
+        ]),
       );
       let matched = 0;
-      setDocuments((current) =>
-        current.map((document) => {
-          const row = byFileName.get(document.file.name);
-          if (!row) return document;
-          matched += 1;
-          return {
-            ...document,
-            recipientName: String(row.recipient_name || ""),
-            recipientId: String(row.recipient_id || ""),
-            credentialNumber: String(row.credential_number || ""),
-            issueDate: String(row.issue_date || document.issueDate),
-            signerName: String(row.signer_name || defaults.signerName),
-            signerReason: String(row.signer_reason || defaults.signerReason),
-            signerLocation: String(row.signer_location || defaults.signerLocation),
-          };
-        }),
-      );
+      const updatedDocuments = documents.map((document) => {
+        const row = byFileName.get(normalizeFileName(document.file.name));
+        if (!row) return document;
+        matched += 1;
+        return {
+          ...document,
+          recipientName: String(row.recipient_name || ""),
+          recipientId: String(row.recipient_id || ""),
+          credentialNumber: String(row.credential_number || ""),
+          issueDate: String(row.issue_date || document.issueDate),
+          signerName: String(row.signer_name || defaults.signerName),
+          signerReason: String(row.signer_reason || defaults.signerReason),
+          signerLocation: String(row.signer_location || defaults.signerLocation),
+        };
+      });
+      setDocuments(updatedDocuments);
       setNotice(`Đã import ${matched}/${documents.length} dòng metadata theo tên file.`);
       if (!matched) setError("Không tìm thấy file_name trùng với các PDF đã chọn.");
     } catch (manifestError) {
