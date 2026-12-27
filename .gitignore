@@ -12,6 +12,8 @@ pnpm-debug.log*
 out/
 build/
 dist/
+web/playwright-report/
+web/test-results/
 
 .venv/
 venv/
